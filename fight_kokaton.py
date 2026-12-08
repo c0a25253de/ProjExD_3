@@ -143,6 +143,8 @@ class Bomb:
             self.vy *= -1
         self.rct.move_ip(self.vx, self.vy)
         screen.blit(self.img, self.rct)
+
+
 class Score:
     """
     打ち落とした爆弾の数を表示するクラス
@@ -158,6 +160,7 @@ class Score:
     def update(self, screen: pg.Surface):
         self.img = self.fonto.render(f"Score: {self.score}", 0, self.color)
         screen.blit(self.img, self.rct)
+
 
 class Explosion:
     """
@@ -179,6 +182,7 @@ class Explosion:
             # 5フレームごとに画像を切り替えてチラつきを抑える
             idx = (self.life // 5) % len(self.imgs)
             screen.blit(self.imgs[idx], self.rct)
+            
 
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
